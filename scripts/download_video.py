@@ -88,7 +88,7 @@ def download(url, quality):
             "--extractor-args",
             "youtube:player_client=tv,web_embedded;player_skip=webpage",
             "--force-ipv4", "-f", fmt, "--merge-output-format", "mp4",
-            "-o", os.path.join(OUTDIR, "%(title)s-%dp.%(ext)s" % quality), url]
+            "-o", os.path.join(OUTDIR, "%(title)s-" + str(quality) + "p.%(ext)s"), url]
     try:
         proc = subprocess.run(args, capture_output=True, text=True, timeout=3600)
     except Exception as exc:
