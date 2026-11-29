@@ -23,10 +23,6 @@ python3 scripts/download_video.py "https://www.youtube.com/watch?v=VIDEO_ID"
 
 Environment overrides: `YTDLP`, `OUTDIR`.
 
-## Background
-
-Written 2026-11-29 after a real case: the default web client gave only 360p, and the TV client plus Node produced a verified 1920x1080 download.
-
 ## License
 
 MIT.
