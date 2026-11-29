@@ -1,5 +1,5 @@
-name: "download-video-cobalt-ytdlp"
-title: "Download online video with cobalt and yt-dlp"
-description: "Download a video from a link with the local cobalt API first, then yt-dlp fallbacks that get past YouTube bot checks, and verify the file before handing it over."
+name: "youtube-1080p-download-skill"
+title: "Download YouTube videos in 1080p with yt-dlp"
+description: "Download a YouTube video in 1080p by reporting the TV client identity to YouTube and letting Node decipher the stream addresses, then verify the file before handing it over."
 category: "Work and knowledge"
 include_in_prompt: false
