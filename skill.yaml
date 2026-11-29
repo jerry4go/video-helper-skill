@@ -1,0 +1,5 @@
+name: "download-video-cobalt-ytdlp"
+title: "Download online video with cobalt and yt-dlp"
+description: "Download a video from a link with the local cobalt API first, then yt-dlp fallbacks that get past YouTube bot checks, and verify the file before handing it over."
+category: "Work and knowledge"
+include_in_prompt: false
