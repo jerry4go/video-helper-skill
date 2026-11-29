@@ -1,4 +1,4 @@
-# Download YouTube videos in 1080p with yt-dlp
+# Download online videos in high quality with yt-dlp
 
 ## When to use
 
@@ -48,9 +48,9 @@
 
 ## Use the helper script
 
-- Run `scripts/download_youtube.py` from this skill folder when you want the whole flow in one call. It lists the formats, downloads the best video at or below the quality you asked for, and verifies the result.
+- Run `scripts/download_video.py` from this skill folder when you want the whole flow in one call. It lists the formats, downloads the best video at or below the quality you asked for, and verifies the result.
 
-- Call it as `python3 ~/workspace/custom-skills/youtube-1080p-download-skill/scripts/download_youtube.py "<link>"`.
+- Call it as `python3 ~/workspace/custom-skills/video-helper-skill/scripts/download_video.py "<link>"`.
 
 - Pass `--quality 720` when the user asked for 720p instead of 1080p.
 
