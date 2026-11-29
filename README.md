@@ -1,31 +1,31 @@
-# download-video-cobalt-ytdlp
+# youtube-1080p-download-skill
 
-Download an online video with the local cobalt API first, then yt-dlp fallbacks that get past YouTube bot checks. Built as a reusable skill for AI agents.
+Download a YouTube video in 1080p with yt-dlp. Built as a reusable skill for AI agents.
 
-## What it does
+## How it works
 
-- Tries the cobalt API first (`POST /` returns a tunnel or redirect URL).
-- Falls back to yt-dlp with the TV client and a Node JS runtime for full 1080p formats.
-- Falls back again to the yt-dlp Android client, which gives 360p only.
-- Verifies every file with `ffprobe` before handing it over. A 0 byte file never counts as a download.
+Two steps, both required:
+
+1. Report the client identity as a TV (`player_client=tv,web_embedded`) so YouTube offers the full format list. The default web client now gets only 360p through SABR streaming.
+2. Let Node run YouTube's scripts so yt-dlp can work out the real stream addresses, then download the streams with normal HTTP.
 
 ## Files
 
 - `SKILL.md` — the skill itself, written for an AI agent to follow.
 - `skill.yaml` — the skill descriptor (name, title, description, category).
-- `scripts/download_video.py` — one-call helper that runs the whole fallback chain and prints a JSON summary. Run `python3 scripts/download_video.py --check` to confirm the tools are ready without downloading anything.
+- `scripts/download_youtube.py` — one-call helper that lists the formats, downloads the best video at or below the quality asked for, and verifies the result. Run `python3 scripts/download_youtube.py --check` to confirm the tools are ready without downloading anything.
 
 ## Quick use
 
 ```sh
-python3 scripts/download_video.py "https://www.youtube.com/watch?v=VIDEO_ID"
+python3 scripts/download_youtube.py "https://www.youtube.com/watch?v=VIDEO_ID"
 ```
 
-Environment overrides: `COBALT_API_URL`, `YTDLP`, `OUTDIR`.
+Environment overrides: `YTDLP`, `OUTDIR`.
 
 ## Background
 
-Written 2026-11-29 after a real case: cobalt resolved a YouTube link but its tunnel returned 0 bytes, yt-dlp with default settings hit YouTube's "Sign in to confirm you're not a bot" check, the Android client only gave 360p, and the TV client plus Node finally produced 1080p.
+Written 2026-11-29 after a real case: the default web client gave only 360p, and the TV client plus Node produced a verified 1920x1080 download.
 
 ## License
 
