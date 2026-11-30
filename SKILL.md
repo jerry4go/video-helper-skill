@@ -70,13 +70,25 @@
 
 - When the token is generated and YouTube still asks to sign in, the IP block is stronger than a token can fix. A different exit IP or cookies are the only routes left.
 
+## Try a free SOCKS5 proxy
+
+- Use this when the IP is hard flagged and you have no account, no PO Token luck and no residential exit. Free proxy lists on GitHub publish SOCKS5 addresses that give you a different exit IP.
+
+- Fetch the current list with `curl -sL https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/protocols/socks5/data.txt -o socks5.txt`. The list is refreshed every few minutes and holds thousands of addresses. Another source is ProxyScrape at `https://github.com/ProxyScrape/free-proxy-list`.
+
+- Test one with `yt-dlp --proxy socks5://<ip>:<port> -F "<link>"`. When the format list appears, that proxy passes the check and you can download with the normal 1080p command plus the same `--proxy` flag.
+
+- Most addresses on these lists are dead, slow or already blocked, so test a handful in a row and move on when none works. A test on 2026-11-30 tried 12 addresses from the top of the list and none of them reached YouTube, every one ending in a reset connection.
+
+- Never use a free proxy for a login or for anything with an account. The operator is a stranger. Use it only to fetch a free public video.
+
 ## Diagnose the common failures
 
 - A format list that shows only 360p means the client is limited by SABR streaming. Switch to the TV client command above.
 
 - A yt-dlp error that says `Sign in to confirm you're not a bot` means YouTube flagged the machine IP as a data center address. Retry the TV client command once, then try the alternatives below instead of repeating the same call.
 
-- When client rotation fails in the same way, with android_vr and tv_downgraded both blocked while fetching the format list and no stream downloaded, the IP is hard flagged. No other client will fix it. Move on to a PO Token or a different exit IP instead of trying more clients.
+- When client rotation fails in the same way, with android_vr and tv_downgraded both blocked while fetching the format list and no stream downloaded, the IP is hard flagged. No other client will fix it. Move on to a PO Token, a different exit IP or a free SOCKS5 proxy instead of trying more clients.
 
 - A warning that no JavaScript runtime could be found means the extraction is incomplete and some formats will be missing. Add `--js-runtimes node` and retry.
 
@@ -107,6 +119,8 @@
 - Ask the user for browser cookies from a signed in YouTube session when every route fails. Cookies are the most reliable fix across reports, and they need a file the user exports, passed with `--cookies cookies.txt`.
 
 - Try a PO Token provider when cookies are not an option. See the PO Token section above for the setup. It needs no account, but it does not always beat a hard IP flag.
+
+- Try a free SOCKS5 proxy from a public list when every other route fails. See the free SOCKS5 proxy section above for the list and the test steps. Most addresses will not work, so treat it as a quick lottery and move on when none passes.
 
 - Do not suggest Cloudflare WARP to a user in mainland China. Strict UDP blocking and WireGuard fingerprinting make it nearly unusable there. The wgcf plus wireproxy SOCKS5 route only helps outside China.
 
