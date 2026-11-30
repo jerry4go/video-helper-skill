@@ -78,7 +78,7 @@
 
 - Test one with `yt-dlp --proxy socks5://<ip>:<port> -F "<link>"`. When the format list appears, that proxy passes the check and you can download with the normal 1080p command plus the same `--proxy` flag.
 
-- Most addresses on these lists are dead, slow or already blocked, so test a handful in a row and move on when none works. A test on 2026-11-30 tried 12 addresses from the top of the list and none of them reached YouTube, every one ending in a reset connection.
+- Most addresses on these lists are dead, slow or already blocked, so test a handful in a row and move on when none works. Two tests on 2026-11-30 tried 24 addresses, 12 from the top of the list and 12 picked at random, and none of them reached YouTube, every one ending in a reset connection.
 
 - Never use a free proxy for a login or for anything with an account. The operator is a stranger. Use it only to fetch a free public video.
 
