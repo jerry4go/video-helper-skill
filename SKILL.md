@@ -58,11 +58,25 @@
 
 - Run it with `--check` first when you only want to confirm the tools are ready. It checks that yt-dlp and Node run, and it downloads nothing.
 
+## Set up a PO Token provider
+
+- Use this when the IP is flagged and cookies are not an option. A PO Token needs no account and no login.
+
+- Clone the provider repo and build its server with `git clone --single-branch --branch 2.0.2 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git`, then `cd bgutil-ytdlp-pot-provider/server`, then `npm ci`, then `npx tsc`, then start it with `node build/main.js` and leave that window open. It listens on 127.0.0.1 port 4416.
+
+- Install the plugin by downloading `bgutil-ytdlp-pot-provider.zip` from the latest release of the same repo and placing the zip in a yt-dlp plugin folder, such as a `plugins` folder next to yt-dlp.exe on Windows.
+
+- Check it with `yt-dlp -v "<link>"` and look for a line naming the bgutil PO Token providers and a line saying a PO Token is being generated. When both lines appear, download with the normal 1080p command.
+
+- When the token is generated and YouTube still asks to sign in, the IP block is stronger than a token can fix. A different exit IP or cookies are the only routes left.
+
 ## Diagnose the common failures
 
 - A format list that shows only 360p means the client is limited by SABR streaming. Switch to the TV client command above.
 
 - A yt-dlp error that says `Sign in to confirm you're not a bot` means YouTube flagged the machine IP as a data center address. Retry the TV client command once, then try the alternatives below instead of repeating the same call.
+
+- When client rotation fails in the same way, with android_vr and tv_downgraded both blocked while fetching the format list and no stream downloaded, the IP is hard flagged. No other client will fix it. Move on to a PO Token or a different exit IP instead of trying more clients.
 
 - A warning that no JavaScript runtime could be found means the extraction is incomplete and some formats will be missing. Add `--js-runtimes node` and retry.
 
@@ -92,6 +106,8 @@
 
 - Ask the user for browser cookies from a signed in YouTube session when every route fails. Cookies are the most reliable fix across reports, and they need a file the user exports, passed with `--cookies cookies.txt`.
 
-- Try a PO Token provider when cookies are not an option. It needs the bgutil plugin and a Node runtime, and reports differ on how far it gets on a flagged IP.
+- Try a PO Token provider when cookies are not an option. See the PO Token section above for the setup. It needs no account, but it does not always beat a hard IP flag.
+
+- Do not suggest Cloudflare WARP to a user in mainland China. Strict UDP blocking and WireGuard fingerprinting make it nearly unusable there. The wgcf plus wireproxy SOCKS5 route only helps outside China.
 
 - Route the download through a residential exit IP when the data center IP stays blocked. A home connection or a mobile hotspot often works where a server IP does not.
